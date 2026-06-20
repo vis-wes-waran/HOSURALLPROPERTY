@@ -1,0 +1,1430 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Hosur All Property.com — Hosur's leading real estate service firm since 2009. No.1 property consultants for farm lands, industrial, residential, commercial and agriculture investments across Hosur & Krishnagiri." />
+<title>Hosur All Property.com — Find Your Place</title>
+
+<!-- Fonts -->
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,400;1,9..144,500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+<!-- Font Awesome -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+<style>
+/* ============================================================
+   HOSUR ALL PROPERTY.COM
+   Design tokens
+   ============================================================ */
+:root{
+  /* Greens — the soil & growth */
+  --green-950:#06231a;
+  --green-900:#0a2e22;
+  --green-800:#0e3b2c;
+  --green-700:#13503b;
+  --green-500:#1c8a5d;
+  --green-400:#33b67e;
+  /* Blues — trust & sky */
+  --blue-950:#061a2e;
+  --blue-900:#08233b;
+  --blue-800:#0c3257;
+  --blue-600:#1a5a8a;
+  /* Gold — the premium / "Land of Lord" signature */
+  --gold-600:#b8901f;
+  --gold-500:#cda12c;
+  --gold-400:#e3c156;
+  --gold-200:#f3e3a8;
+  /* Neutrals */
+  --cream:#f7f6f0;
+  --cream-2:#efeee5;
+  --paper:#fffefb;
+  --white:#ffffff;
+  --ink:#0c1f18;
+  --ink-soft:#3b4a43;
+  --mist:rgba(255,255,255,0.72);
+  --mist-soft:rgba(255,255,255,0.55);
+
+  --font-display:"Fraunces", Georgia, "Times New Roman", serif;
+  --font-body:"Plus Jakarta Sans", system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+  --font-data:"Space Grotesk", "Plus Jakarta Sans", sans-serif;
+
+  --shadow-sm:0 4px 16px rgba(8,35,30,.10);
+  --shadow-md:0 18px 50px rgba(8,35,30,.16);
+  --shadow-lg:0 40px 90px rgba(6,26,20,.30);
+  --radius:20px;
+  --radius-lg:28px;
+
+  --maxw:1200px;
+  --nav-h:78px;
+}
+
+/* ============================================================ Reset ============================================================ */
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:var(--nav-h);-webkit-text-size-adjust:100%}
+body{
+  font-family:var(--font-body);
+  color:var(--ink);
+  background:var(--cream);
+  line-height:1.65;
+  overflow-x:hidden;
+  -webkit-font-smoothing:antialiased;
+  text-rendering:optimizeLegibility;
+}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button{font-family:inherit;cursor:pointer;border:none;background:none}
+ul{list-style:none}
+::selection{background:var(--gold-400);color:var(--green-950)}
+
+.container{width:min(var(--maxw),92%);margin-inline:auto}
+section{position:relative}
+.section-pad{padding:clamp(4.5rem,9vw,8rem) 0}
+
+/* Eyebrow / kicker */
+.eyebrow{
+  font-family:var(--font-data);
+  font-size:.74rem;
+  font-weight:600;
+  letter-spacing:.34em;
+  text-transform:uppercase;
+  display:inline-flex;align-items:center;gap:.7rem;
+  color:var(--gold-600);
+}
+.eyebrow::before{
+  content:"";width:34px;height:2px;
+  background:linear-gradient(90deg,var(--gold-500),transparent);
+}
+.eyebrow.on-dark{color:var(--gold-400)}
+.eyebrow.on-dark::before{background:linear-gradient(90deg,var(--gold-400),transparent)}
+.eyebrow.center{justify-content:center}
+
+h1,h2,h3{font-family:var(--font-display);font-weight:600;line-height:1.08;letter-spacing:-.01em}
+.h-serif-em{font-style:italic;font-weight:500;color:var(--gold-600)}
+.on-dark .h-serif-em,.h-serif-em.on-dark{color:var(--gold-400)}
+
+.section-title{
+  font-size:clamp(2.1rem,4.6vw,3.6rem);
+  margin:1.1rem 0 1rem;
+  color:var(--green-900);
+}
+.section-title.on-dark{color:var(--white)}
+.lead{
+  font-size:clamp(1rem,1.5vw,1.18rem);
+  color:var(--ink-soft);
+  max-width:54ch;
+}
+.lead.on-dark{color:var(--mist)}
+.center-head{text-align:center;display:flex;flex-direction:column;align-items:center}
+.center-head .lead{margin-inline:auto}
+
+/* Buttons */
+.btn{
+  display:inline-flex;align-items:center;gap:.6rem;
+  font-weight:600;font-size:.95rem;
+  padding:.85rem 1.5rem;border-radius:999px;
+  transition:transform .35s cubic-bezier(.2,.8,.2,1), box-shadow .35s, background .35s, color .35s;
+  white-space:nowrap;
+}
+.btn i{font-size:.85em}
+.btn-gold{
+  background:linear-gradient(135deg,var(--gold-400),var(--gold-600));
+  color:var(--green-950);
+  box-shadow:0 10px 28px rgba(184,144,31,.38);
+}
+.btn-gold:hover{transform:translateY(-3px);box-shadow:0 18px 40px rgba(184,144,31,.5)}
+.btn-ghost{
+  border:1.5px solid rgba(255,255,255,.4);
+  color:var(--white);
+  backdrop-filter:blur(6px);
+}
+.btn-ghost:hover{transform:translateY(-3px);background:rgba(255,255,255,.1);border-color:var(--white)}
+.btn-dark{background:var(--green-800);color:var(--white)}
+.btn-dark:hover{transform:translateY(-3px);background:var(--green-700);box-shadow:var(--shadow-md)}
+
+/* ============================================================ NAVBAR ============================================================ */
+.nav{
+  position:fixed;inset:0 0 auto 0;z-index:1000;height:var(--nav-h);
+  display:flex;align-items:center;
+  transition:background .4s ease, box-shadow .4s ease, backdrop-filter .4s;
+}
+.nav.scrolled{
+  background:rgba(8,35,30,.72);
+  backdrop-filter:blur(16px) saturate(140%);
+  box-shadow:0 1px 0 rgba(255,255,255,.08), 0 14px 40px rgba(0,0,0,.25);
+}
+.nav .container{display:flex;align-items:center;justify-content:space-between;gap:1rem}
+.brand{display:flex;align-items:center;gap:.7rem;color:#fff}
+.brand-mark{
+  width:42px;height:42px;border-radius:12px;flex:0 0 auto;
+  display:grid;place-items:center;font-size:1.05rem;
+  background:linear-gradient(140deg,var(--green-400),var(--green-700));
+  color:#fff;box-shadow:0 8px 22px rgba(20,80,59,.45);
+  position:relative;overflow:hidden;
+}
+.brand-mark::after{content:"";position:absolute;inset:0;background:radial-gradient(circle at 30% 20%,rgba(255,255,255,.5),transparent 55%)}
+.brand-mark i{position:relative;z-index:1}
+.brand-text{display:flex;flex-direction:column;line-height:1.05}
+.brand-text b{font-family:var(--font-display);font-weight:600;font-size:1.12rem;letter-spacing:-.01em}
+.brand-text b span{color:var(--gold-400)}
+.brand-text small{font-family:var(--font-data);font-size:.62rem;letter-spacing:.26em;text-transform:uppercase;color:var(--mist-soft)}
+
+.nav-links{display:flex;align-items:center;gap:.4rem}
+.nav-links a{
+  position:relative;color:rgba(255,255,255,.86);font-weight:500;font-size:.93rem;
+  padding:.55rem .85rem;border-radius:999px;transition:color .25s;
+}
+.nav-links a::after{
+  content:"";position:absolute;left:50%;bottom:6px;width:0;height:2px;
+  background:var(--gold-400);transform:translateX(-50%);transition:width .3s ease;border-radius:2px;
+}
+.nav-links a:hover,.nav-links a.active{color:#fff}
+.nav-links a:hover::after,.nav-links a.active::after{width:18px}
+
+.nav-cta{display:flex;align-items:center;gap:.8rem}
+.hamburger{display:none;width:46px;height:46px;border-radius:12px;color:#fff;font-size:1.25rem;align-items:center;justify-content:center;background:rgba(255,255,255,.08)}
+
+/* Mobile menu */
+.mobile-menu{
+  position:fixed;inset:0;z-index:1500;
+  background:linear-gradient(160deg,var(--green-950),var(--blue-950));
+  display:flex;flex-direction:column;justify-content:center;align-items:center;gap:.4rem;
+  transform:translateY(-100%);transition:transform .55s cubic-bezier(.7,0,.2,1);
+}
+.mobile-menu.open{transform:translateY(0)}
+.mobile-menu a{font-family:var(--font-display);font-size:2rem;color:#fff;padding:.5rem 1rem;opacity:.92}
+.mobile-menu a:hover{color:var(--gold-400)}
+.mobile-menu .btn-gold{margin-top:1.4rem;font-size:1.05rem}
+.mobile-close{position:absolute;top:1.6rem;right:1.6rem;width:48px;height:48px;border-radius:50%;background:rgba(255,255,255,.1);color:#fff;font-size:1.4rem;display:grid;place-items:center}
+.mm-contact{position:absolute;bottom:2rem;color:var(--mist-soft);font-family:var(--font-data);font-size:.8rem;letter-spacing:.05em}
+
+/* ============================================================ HERO ============================================================ */
+.hero{
+  position:relative;min-height:100svh;display:flex;align-items:center;
+  padding-top:var(--nav-h);overflow:hidden;color:#fff;isolation:isolate;
+}
+.hero-bg{position:absolute;inset:0;z-index:-3}
+.hero-bg img{width:100%;height:100%;object-fit:cover;animation:kenburns 22s ease-in-out infinite alternate}
+@keyframes kenburns{from{transform:scale(1.06) translate(0,0)}to{transform:scale(1.18) translate(-1.5%,-2%)}}
+.hero-scrim{
+  position:absolute;inset:0;z-index:-2;
+  background:
+    linear-gradient(180deg,rgba(6,26,20,.55) 0%,rgba(6,26,20,.35) 30%,rgba(6,26,20,.78) 78%,rgba(6,26,20,.96) 100%),
+    linear-gradient(105deg,rgba(8,35,30,.86) 0%,rgba(8,35,57,.45) 45%,rgba(6,26,20,.15) 100%);
+}
+#hero-canvas{position:absolute;inset:0;z-index:-1;opacity:.9}
+
+.hero-inner{padding:3rem 0 5rem;max-width:860px}
+.hero-badge{
+  display:inline-flex;align-items:center;gap:.6rem;margin-bottom:1.8rem;
+  padding:.5rem 1rem;border-radius:999px;
+  background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);backdrop-filter:blur(8px);
+  font-family:var(--font-data);font-size:.72rem;letter-spacing:.22em;text-transform:uppercase;color:var(--gold-200);
+}
+.hero-badge .dot{width:7px;height:7px;border-radius:50%;background:var(--green-400);box-shadow:0 0 0 0 rgba(51,182,126,.6);animation:pulse 2.4s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(51,182,126,.55)}70%{box-shadow:0 0 0 12px rgba(51,182,126,0)}100%{box-shadow:0 0 0 0 rgba(51,182,126,0)}}
+
+.hero h1{
+  font-size:clamp(2.6rem,7vw,5rem);font-weight:600;line-height:1.02;
+  letter-spacing:-.02em;margin-bottom:1.4rem;
+  text-shadow:0 4px 40px rgba(0,0,0,.35);
+}
+.hero h1 .em{color:var(--gold-400);font-style:italic;font-weight:500;display:inline-block}
+.hero p.sub{
+  font-size:clamp(1.05rem,1.9vw,1.35rem);max-width:50ch;color:rgba(255,255,255,.9);
+  font-weight:400;line-height:1.55;margin-bottom:2.4rem;
+}
+.hero-actions{display:flex;gap:1rem;flex-wrap:wrap;align-items:center}
+
+.scroll-cue{
+  position:absolute;bottom:1.8rem;left:50%;transform:translateX(-50%);z-index:2;
+  display:flex;flex-direction:column;align-items:center;gap:.5rem;color:rgba(255,255,255,.7);
+  font-family:var(--font-data);font-size:.66rem;letter-spacing:.3em;text-transform:uppercase;
+}
+.scroll-cue .mouse{width:24px;height:38px;border:2px solid rgba(255,255,255,.5);border-radius:14px;position:relative}
+.scroll-cue .mouse::after{content:"";position:absolute;top:7px;left:50%;width:4px;height:7px;background:var(--gold-400);border-radius:3px;transform:translateX(-50%);animation:wheel 1.8s infinite}
+@keyframes wheel{0%{opacity:0;transform:translate(-50%,0)}40%{opacity:1}100%{opacity:0;transform:translate(-50%,12px)}}
+
+/* Stats ribbon (sits across hero/heritage seam) */
+.stats{
+  position:relative;z-index:5;margin-top:-3.5rem;
+}
+.stats-inner{
+  background:linear-gradient(120deg,var(--green-800),var(--blue-800));
+  border-radius:var(--radius-lg);
+  box-shadow:var(--shadow-lg);
+  display:grid;grid-template-columns:repeat(4,1fr);
+  overflow:hidden;border:1px solid rgba(255,255,255,.08);
+  position:relative;
+}
+.stats-inner::before{content:"";position:absolute;inset:0;background:radial-gradient(120% 140% at 0% 0%,rgba(51,182,126,.25),transparent 50%),radial-gradient(120% 140% at 100% 100%,rgba(26,90,138,.4),transparent 50%);pointer-events:none}
+.stat{padding:1.9rem 1.5rem;text-align:center;color:#fff;position:relative}
+.stat + .stat{border-left:1px solid rgba(255,255,255,.1)}
+.stat .num{font-family:var(--font-data);font-weight:600;font-size:clamp(1.9rem,4vw,2.7rem);color:var(--gold-400);line-height:1;letter-spacing:-.02em}
+.stat .lbl{margin-top:.5rem;font-size:.78rem;letter-spacing:.08em;text-transform:uppercase;color:var(--mist)}
+
+/* ============================================================ HERITAGE ============================================================ */
+.heritage{background:
+  radial-gradient(60% 50% at 85% 0%,rgba(205,161,44,.07),transparent 60%),
+  linear-gradient(180deg,var(--cream),var(--cream-2));
+}
+.heritage .container{position:relative}
+.timeline{position:relative;margin-top:3.5rem;padding-left:0}
+
+/* central spine */
+.spine{
+  position:absolute;left:50%;top:0;bottom:0;width:3px;transform:translateX(-50%);
+  background:rgba(12,31,24,.12);border-radius:3px;
+}
+.spine-fill{
+  position:absolute;left:0;top:0;width:100%;height:0;border-radius:3px;
+  background:linear-gradient(180deg,var(--gold-400),var(--gold-600));
+  box-shadow:0 0 18px rgba(205,161,44,.55);
+}
+
+.gen{
+  position:relative;display:grid;grid-template-columns:1fr 64px 1fr;align-items:center;gap:0;
+  margin-bottom:3.5rem;
+}
+.gen:last-child{margin-bottom:0}
+.gen-node{
+  grid-column:2;justify-self:center;z-index:2;
+  width:54px;height:54px;border-radius:50%;display:grid;place-items:center;
+  background:var(--paper);border:2px solid var(--gold-500);color:var(--gold-600);
+  font-family:var(--font-data);font-weight:600;box-shadow:0 8px 22px rgba(184,144,31,.25);
+}
+.gen-card{
+  grid-column:1;background:var(--paper);border-radius:var(--radius);
+  box-shadow:var(--shadow-sm);overflow:hidden;border:1px solid rgba(12,31,24,.06);
+  transition:transform .5s cubic-bezier(.2,.8,.2,1), box-shadow .5s;
+}
+.gen-card:hover{transform:translateY(-6px);box-shadow:var(--shadow-md)}
+.gen:nth-child(even) .gen-card{grid-column:3}
+.gen-figure{position:relative;aspect-ratio:16/9;overflow:hidden;background:var(--green-900)}
+.gen-figure img{width:100%;height:100%;object-fit:cover;transition:transform .8s ease}
+.gen-card:hover .gen-figure img{transform:scale(1.05)}
+.gen-figure::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 45%,rgba(6,26,20,.55))}
+.gen-era{
+  position:absolute;left:1rem;bottom:1rem;z-index:2;
+  font-family:var(--font-data);font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;
+  color:var(--gold-200);display:flex;align-items:center;gap:.5rem;
+}
+.gen-era i{color:var(--gold-400)}
+.gen-body{padding:1.6rem 1.7rem 1.8rem}
+.gen-body h3{font-size:1.5rem;color:var(--green-900);margin-bottom:.15rem}
+.gen-body .role{font-family:var(--font-data);font-size:.82rem;letter-spacing:.04em;color:var(--gold-600);font-weight:600;margin-bottom:.8rem}
+.gen-body p{font-size:.97rem;color:var(--ink-soft);line-height:1.65}
+.gen-body .pill{
+  display:inline-block;margin-top:1rem;padding:.4rem .85rem;border-radius:999px;
+  background:rgba(28,138,93,.1);color:var(--green-700);font-size:.78rem;font-weight:600;font-family:var(--font-data);
+}
+
+/* ============================================================ LEADERSHIP ============================================================ */
+.leadership{
+  background:
+    radial-gradient(70% 60% at 15% 10%,rgba(26,90,138,.5),transparent 55%),
+    radial-gradient(70% 60% at 100% 100%,rgba(28,138,93,.35),transparent 55%),
+    linear-gradient(160deg,var(--green-950),var(--blue-950));
+  color:#fff;overflow:hidden;
+}
+.leadership::before{
+  content:"";position:absolute;inset:0;opacity:.5;pointer-events:none;
+  background-image:radial-gradient(rgba(255,255,255,.06) 1px,transparent 1px);
+  background-size:26px 26px;mask-image:linear-gradient(180deg,transparent,#000 30%,#000 70%,transparent);
+}
+.leaders{display:grid;grid-template-columns:repeat(2,1fr);gap:1.6rem;margin-top:3.2rem}
+.leader{
+  position:relative;border-radius:var(--radius-lg);overflow:hidden;
+  background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);
+  backdrop-filter:blur(14px);box-shadow:var(--shadow-lg);
+  display:flex;gap:0;align-items:stretch;
+  transition:transform .5s cubic-bezier(.2,.8,.2,1), border-color .5s;
+}
+.leader:hover{transform:translateY(-8px);border-color:rgba(227,193,86,.55)}
+.leader-photo{flex:0 0 42%;position:relative;overflow:hidden;background:linear-gradient(160deg,var(--green-700),var(--blue-800));min-height:260px}
+.leader-photo img{width:100%;height:100%;object-fit:cover;object-position:center top}
+.leader-photo::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent 60%,rgba(8,35,30,.5))}
+.leader-mono{width:100%;height:100%;display:grid;place-items:center;font-family:var(--font-display);font-size:4.5rem;color:rgba(255,255,255,.92);position:relative}
+.leader-mono::before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 50% 30%,rgba(227,193,86,.35),transparent 60%)}
+.leader-body{padding:1.8rem 1.9rem;display:flex;flex-direction:column;justify-content:center}
+.leader-body .tag{font-family:var(--font-data);font-size:.72rem;letter-spacing:.2em;text-transform:uppercase;color:var(--gold-400);margin-bottom:.7rem}
+.leader-body h3{font-size:1.7rem;color:#fff;line-height:1.1;margin-bottom:.3rem}
+.leader-body .creds{font-family:var(--font-data);font-size:.86rem;color:var(--mist);letter-spacing:.03em;margin-bottom:1rem}
+.leader-body p{font-size:.93rem;color:rgba(255,255,255,.78);line-height:1.6}
+.leader-social{display:flex;gap:.6rem;margin-top:1.2rem}
+.leader-social a{width:38px;height:38px;border-radius:10px;display:grid;place-items:center;background:rgba(255,255,255,.08);color:#fff;transition:background .3s,transform .3s}
+.leader-social a:hover{background:var(--gold-500);color:var(--green-950);transform:translateY(-3px)}
+
+/* ============================================================ PROPERTIES ============================================================ */
+.properties{background:linear-gradient(180deg,var(--cream-2),var(--cream))}
+.prop-grid{
+  margin-top:3.2rem;display:grid;gap:1.5rem;
+  grid-template-columns:repeat(3,1fr);
+}
+.prop-grid .card:nth-child(4),
+.prop-grid .card:nth-child(5){grid-column:span 1}
+
+.card-wrap{perspective:1300px}
+.card{
+  position:relative;height:100%;border-radius:var(--radius-lg);
+  background:var(--paper);border:1px solid rgba(12,31,24,.07);
+  box-shadow:var(--shadow-sm);overflow:hidden;
+  transform-style:preserve-3d;
+  transition:box-shadow .5s ease, transform .15s ease;
+  will-change:transform;
+}
+.card::before{
+  content:"";position:absolute;top:0;left:0;right:0;height:4px;
+  background:linear-gradient(90deg,var(--green-400),var(--gold-400));
+  transform:scaleX(0);transform-origin:left;transition:transform .5s ease;
+}
+.card:hover{box-shadow:var(--shadow-lg)}
+.card:hover::before{transform:scaleX(1)}
+.card-shine{
+  position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .4s;
+  background:radial-gradient(420px circle at var(--mx,50%) var(--my,0%),rgba(227,193,86,.18),transparent 45%);
+}
+.card:hover .card-shine{opacity:1}
+.card-inner{padding:1.8rem 1.7rem 1.9rem;position:relative;transform:translateZ(40px);transform-style:preserve-3d}
+
+.card-icon{
+  width:58px;height:58px;border-radius:16px;display:grid;place-items:center;font-size:1.4rem;color:#fff;
+  background:linear-gradient(140deg,var(--green-500),var(--green-800));
+  box-shadow:0 12px 26px rgba(20,80,59,.32);margin-bottom:1.2rem;
+}
+.card:nth-child(2) .card-icon{background:linear-gradient(140deg,var(--blue-600),var(--blue-900))}
+.card:nth-child(3) .card-icon{background:linear-gradient(140deg,var(--gold-500),var(--gold-600));color:var(--green-950)}
+.card:nth-child(4) .card-icon{background:linear-gradient(140deg,var(--blue-600),var(--green-700))}
+.card:nth-child(5) .card-icon{background:linear-gradient(140deg,var(--green-400),var(--green-700))}
+
+.card h3{font-size:1.4rem;color:var(--green-900);line-height:1.12;margin-bottom:.5rem}
+.card .sizes{font-family:var(--font-data);font-size:.84rem;color:var(--ink-soft);margin-bottom:1rem;display:flex;align-items:flex-start;gap:.5rem}
+.card .sizes i{color:var(--green-500);margin-top:.2rem}
+.card .sizes b{color:var(--green-900);font-weight:600}
+
+.chips{display:flex;flex-wrap:wrap;gap:.4rem;margin-bottom:1.2rem}
+.chip{font-size:.74rem;font-weight:500;padding:.32rem .7rem;border-radius:999px;background:var(--cream-2);color:var(--ink-soft);border:1px solid rgba(12,31,24,.06)}
+
+.card-note{
+  font-size:.82rem;color:var(--green-700);background:rgba(28,138,93,.08);
+  border-left:3px solid var(--green-400);padding:.7rem .85rem;border-radius:8px;margin-bottom:1.2rem;line-height:1.5;
+}
+.card-note i{color:var(--green-500);margin-right:.4rem}
+
+.price-row{
+  display:flex;align-items:center;justify-content:space-between;gap:1rem;
+  padding-top:1.1rem;border-top:1px dashed rgba(12,31,24,.14);margin-top:auto;
+}
+.price{display:flex;flex-direction:column}
+.price .price-lbl{font-family:var(--font-data);font-size:.66rem;letter-spacing:.18em;text-transform:uppercase;color:var(--ink-soft)}
+.price .price-val{font-family:var(--font-data);font-weight:600;font-size:1rem;color:var(--green-900)}
+.price-row .enquire{
+  width:42px;height:42px;border-radius:50%;display:grid;place-items:center;flex:0 0 auto;
+  background:var(--green-900);color:#fff;transition:background .3s,transform .3s;
+}
+.card:hover .price-row .enquire{background:var(--gold-500);color:var(--green-950);transform:rotate(-45deg)}
+
+/* ============================================================ WHO WE SERVE (marquee) ============================================================ */
+.serve{
+  background:linear-gradient(160deg,var(--blue-950),var(--green-950));
+  color:#fff;overflow:hidden;padding:clamp(4rem,8vw,6.5rem) 0;
+}
+.serve .center-head{margin-bottom:2.8rem}
+.marquee{position:relative;display:flex;flex-direction:column;gap:1.1rem}
+.marquee::before,.marquee::after{
+  content:"";position:absolute;top:0;bottom:0;width:14%;z-index:3;pointer-events:none;
+}
+.marquee::before{left:0;background:linear-gradient(90deg,var(--blue-950),transparent)}
+.marquee::after{right:0;background:linear-gradient(270deg,var(--green-950),transparent)}
+.mq-row{display:flex;width:max-content;gap:1.1rem}
+.mq-track{display:flex;gap:1.1rem;padding-right:1.1rem}
+.mq-row.left .mq-track{animation:scrollLeft 32s linear infinite}
+.mq-row.right .mq-track{animation:scrollRight 36s linear infinite}
+.marquee:hover .mq-track{animation-play-state:paused}
+@keyframes scrollLeft{to{transform:translateX(-100%)}}
+@keyframes scrollRight{from{transform:translateX(-100%)}to{transform:translateX(0)}}
+.badge{
+  display:inline-flex;align-items:center;gap:.8rem;white-space:nowrap;
+  padding:.85rem 1.5rem;border-radius:999px;
+  background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.13);backdrop-filter:blur(8px);
+  font-weight:600;font-size:1rem;
+  transition:background .35s,border-color .35s,transform .35s;
+}
+.badge:hover{background:rgba(227,193,86,.14);border-color:rgba(227,193,86,.5);transform:translateY(-2px)}
+.badge i{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font-size:.9rem;color:var(--green-950);background:linear-gradient(140deg,var(--gold-400),var(--gold-600));flex:0 0 auto}
+
+/* ============================================================ CONTACT ============================================================ */
+.contact{
+  background:
+    radial-gradient(60% 70% at 100% 0%,rgba(28,138,93,.4),transparent 55%),
+    radial-gradient(60% 70% at 0% 100%,rgba(26,90,138,.45),transparent 55%),
+    linear-gradient(165deg,var(--green-950),var(--blue-950));
+  color:#fff;
+}
+.contact-grid{
+  margin-top:3rem;display:grid;grid-template-columns:1.05fr .95fr;gap:1.6rem;align-items:stretch;
+}
+.glass-card{
+  background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);
+  backdrop-filter:blur(16px);border-radius:var(--radius-lg);
+  box-shadow:var(--shadow-lg);padding:2.2rem 2.1rem;
+}
+.contact-form h3{font-size:1.6rem;color:#fff;margin-bottom:.4rem}
+.contact-form .hint{color:var(--mist);font-size:.92rem;margin-bottom:1.6rem}
+.field{margin-bottom:1.05rem;position:relative}
+.field label{display:block;font-family:var(--font-data);font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:var(--gold-200);margin-bottom:.4rem}
+.field input,.field select,.field textarea{
+  width:100%;padding:.85rem 1rem;border-radius:12px;
+  background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.16);
+  color:#fff;font-family:var(--font-body);font-size:.95rem;transition:border-color .3s,background .3s,box-shadow .3s;
+}
+.field textarea{resize:vertical;min-height:110px}
+.field input::placeholder,.field textarea::placeholder{color:rgba(255,255,255,.45)}
+.field select option{color:#0c1f18}
+.field input:focus,.field select:focus,.field textarea:focus{
+  outline:none;border-color:var(--gold-400);background:rgba(255,255,255,.12);
+  box-shadow:0 0 0 4px rgba(227,193,86,.16);
+}
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+.form-submit{width:100%;justify-content:center;margin-top:.4rem}
+.form-success{
+  display:none;align-items:center;gap:.7rem;margin-top:1rem;padding:.85rem 1rem;border-radius:12px;
+  background:rgba(51,182,126,.16);border:1px solid rgba(51,182,126,.4);color:#cfeede;font-size:.9rem;
+}
+.form-success.show{display:flex}
+
+/* contact details */
+.contact-info{display:flex;flex-direction:column;gap:1.1rem}
+.contact-info .info-head h3{font-size:1.5rem;color:#fff;margin-bottom:.3rem}
+.contact-info .info-head p{color:var(--mist);font-size:.92rem}
+.info-item{display:flex;gap:1rem;padding:1.05rem 1.1rem;border-radius:16px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);transition:transform .35s,border-color .35s}
+.info-item:hover{transform:translateX(4px);border-color:rgba(227,193,86,.4)}
+.info-item .ic{width:44px;height:44px;flex:0 0 auto;border-radius:12px;display:grid;place-items:center;font-size:1rem;color:var(--gold-400);background:rgba(227,193,86,.12);border:1px solid rgba(227,193,86,.25)}
+.info-item .it{font-size:.92rem;line-height:1.5}
+.info-item .it b{display:block;font-family:var(--font-data);font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--gold-200);font-weight:600;margin-bottom:.25rem}
+.info-item .it a{color:rgba(255,255,255,.9)}
+.info-item .it a:hover{color:var(--gold-400)}
+.map-embed{border-radius:16px;overflow:hidden;border:1px solid rgba(255,255,255,.12);height:170px;filter:saturate(.9) contrast(1.02)}
+.map-embed iframe{width:100%;height:100%;border:0;filter:grayscale(.2)}
+
+/* ============================================================ FOOTER ============================================================ */
+.footer{background:var(--green-950);color:rgba(255,255,255,.7);padding:3.5rem 0 1.8rem;position:relative}
+.footer::before{content:"";position:absolute;top:0;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,rgba(227,193,86,.5),transparent)}
+.footer-top{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:2.2rem;padding-bottom:2.4rem;border-bottom:1px solid rgba(255,255,255,.08)}
+.footer .brand{color:#fff;margin-bottom:1rem}
+.footer-about p{font-size:.92rem;line-height:1.65;max-width:38ch}
+.footer-social{display:flex;gap:.6rem;margin-top:1.2rem}
+.footer-social a{width:40px;height:40px;border-radius:11px;display:grid;place-items:center;background:rgba(255,255,255,.06);color:#fff;transition:background .3s,transform .3s}
+.footer-social a:hover{background:var(--gold-500);color:var(--green-950);transform:translateY(-3px)}
+.footer-col h4{font-family:var(--font-data);font-size:.78rem;letter-spacing:.18em;text-transform:uppercase;color:var(--gold-400);margin-bottom:1.1rem}
+.footer-col a{display:block;padding:.32rem 0;font-size:.93rem;color:rgba(255,255,255,.72);transition:color .25s,padding-left .25s}
+.footer-col a:hover{color:#fff;padding-left:6px}
+.footer-col .line{display:flex;gap:.6rem;font-size:.9rem;padding:.32rem 0;align-items:flex-start}
+.footer-col .line i{color:var(--gold-400);margin-top:.25rem}
+.footer-bottom{display:flex;justify-content:space-between;align-items:center;gap:1rem;flex-wrap:wrap;padding-top:1.6rem;font-size:.82rem;color:rgba(255,255,255,.55)}
+.footer-bottom a{color:var(--gold-400)}
+
+/* back to top */
+.to-top{
+  position:fixed;right:1.4rem;bottom:1.4rem;z-index:900;
+  width:50px;height:50px;border-radius:14px;display:grid;place-items:center;font-size:1.1rem;
+  background:var(--green-800);color:#fff;box-shadow:var(--shadow-md);
+  opacity:0;transform:translateY(20px) scale(.9);pointer-events:none;transition:all .4s cubic-bezier(.2,.8,.2,1);
+}
+.to-top.show{opacity:1;transform:none;pointer-events:auto}
+.to-top:hover{background:var(--gold-500);color:var(--green-950);transform:translateY(-3px)}
+
+/* preloader */
+.preload{position:fixed;inset:0;z-index:3000;background:linear-gradient(160deg,var(--green-950),var(--blue-950));display:grid;place-items:center;transition:opacity .7s ease,visibility .7s}
+.preload.done{opacity:0;visibility:hidden}
+.preload .pl-inner{text-align:center;color:#fff}
+.preload .pl-mark{width:64px;height:64px;border-radius:18px;margin:0 auto 1.1rem;display:grid;place-items:center;font-size:1.6rem;background:linear-gradient(140deg,var(--green-400),var(--green-700));animation:plpulse 1.6s ease-in-out infinite}
+@keyframes plpulse{0%,100%{transform:scale(1)}50%{transform:scale(1.08)}}
+.preload .pl-bar{width:160px;height:3px;border-radius:3px;background:rgba(255,255,255,.15);margin:1rem auto 0;overflow:hidden}
+.preload .pl-bar span{display:block;height:100%;width:40%;background:linear-gradient(90deg,var(--gold-400),var(--gold-600));border-radius:3px;animation:plbar 1.2s ease-in-out infinite}
+@keyframes plbar{0%{transform:translateX(-120%)}100%{transform:translateX(320%)}}
+.preload .pl-txt{font-family:var(--font-data);font-size:.72rem;letter-spacing:.28em;text-transform:uppercase;color:var(--mist-soft);margin-top:1.1rem}
+
+/* reveal base (only applied when JS active) */
+.js .reveal{opacity:0;transform:translateY(28px);transition:opacity .9s cubic-bezier(.2,.8,.2,1),transform .9s cubic-bezier(.2,.8,.2,1)}
+.js .reveal.in{opacity:1;transform:none}
+.js .reveal.d1{transition-delay:.08s}
+.js .reveal.d2{transition-delay:.16s}
+.js .reveal.d3{transition-delay:.24s}
+.js .reveal.d4{transition-delay:.32s}
+
+/* ============================================================ RESPONSIVE ============================================================ */
+@media (max-width:1024px){
+  .prop-grid{grid-template-columns:repeat(2,1fr)}
+  .footer-top{grid-template-columns:1fr 1fr}
+  .footer-about{grid-column:1 / -1}
+}
+@media (max-width:860px){
+  .nav-links{display:none}
+  .nav-cta .btn-gold{display:none}
+  .hamburger{display:flex}
+  .leaders{grid-template-columns:1fr}
+  .contact-grid{grid-template-columns:1fr}
+  .stats-inner{grid-template-columns:1fr 1fr}
+  .stat:nth-child(3){border-left:none}
+  .stat:nth-child(odd){border-left:none}
+  .stat:nth-child(even){border-left:1px solid rgba(255,255,255,.1)}
+  .stat:nth-child(3),.stat:nth-child(4){border-top:1px solid rgba(255,255,255,.1)}
+}
+@media (max-width:680px){
+  :root{--nav-h:70px}
+  .brand-text small{display:none}
+  /* timeline becomes single column, spine to the left */
+  .spine{left:26px}
+  .gen{grid-template-columns:52px 1fr;gap:1rem;margin-bottom:2.4rem}
+  .gen-node{grid-column:1;width:48px;height:48px}
+  .gen-card,.gen:nth-child(even) .gen-card{grid-column:2}
+  .prop-grid{grid-template-columns:1fr}
+  .leader{flex-direction:column}
+  .leader-photo{flex-basis:auto;min-height:240px}
+  .leader-photo::after{background:linear-gradient(180deg,transparent 60%,rgba(8,35,30,.5))}
+  .two-col{grid-template-columns:1fr}
+  .footer-top{grid-template-columns:1fr;gap:1.8rem}
+  .footer-about{grid-column:auto}
+  .hero-actions{width:100%}
+  .hero-actions .btn{flex:1;justify-content:center}
+}
+@media (max-width:420px){
+  .stats-inner{grid-template-columns:1fr 1fr}
+  .badge{font-size:.9rem;padding:.7rem 1.2rem}
+}
+
+@media (prefers-reduced-motion:reduce){
+  *{animation-duration:.001ms !important;animation-iteration-count:1 !important;transition-duration:.001ms !important}
+  html{scroll-behavior:auto}
+  .hero-bg img{animation:none;transform:scale(1.05)}
+  .js .reveal{opacity:1;transform:none}
+}
+</style>
+</head>
+<body class="js">
+
+<!-- ===================== PRELOADER ===================== -->
+<div class="preload" id="preload" aria-hidden="true">
+  <div class="pl-inner">
+    <div class="pl-mark"><i class="fa-solid fa-house-chimney"></i></div>
+    <div class="pl-bar"><span></span></div>
+    <div class="pl-txt">Hosur All Property</div>
+  </div>
+</div>
+
+<!-- ===================== NAVBAR ===================== -->
+<nav class="nav" id="nav">
+  <div class="container">
+    <a href="#home" class="brand" aria-label="Hosur All Property home">
+      <span class="brand-mark"><i class="fa-solid fa-house-chimney"></i></span>
+      <span class="brand-text">
+        <b>Hosur All Property<span>.com</span></b>
+        <small>Find Your Place</small>
+      </span>
+    </a>
+    <div class="nav-links" id="navLinks">
+      <a href="#home">Home</a>
+      <a href="#heritage">Heritage</a>
+      <a href="#leadership">Leadership</a>
+      <a href="#services">Properties</a>
+      <a href="#contact">Contact</a>
+    </div>
+    <div class="nav-cta">
+      <a href="#contact" class="btn btn-gold"><i class="fa-solid fa-phone-volume"></i> Get a Call Back</a>
+      <button class="hamburger" id="hamburger" aria-label="Open menu"><i class="fa-solid fa-bars"></i></button>
+    </div>
+  </div>
+</nav>
+
+<!-- mobile menu -->
+<div class="mobile-menu" id="mobileMenu">
+  <button class="mobile-close" id="mobileClose" aria-label="Close menu"><i class="fa-solid fa-xmark"></i></button>
+  <a href="#home">Home</a>
+  <a href="#heritage">Heritage</a>
+  <a href="#leadership">Leadership</a>
+  <a href="#services">Properties</a>
+  <a href="#contact">Contact</a>
+  <a href="#contact" class="btn btn-gold"><i class="fa-solid fa-phone-volume"></i> Get a Call Back</a>
+  <div class="mm-contact">+91 95003 91129 &nbsp;·&nbsp; Hosur, Tamil Nadu</div>
+</div>
+
+<!-- ===================== HERO ===================== -->
+<header class="hero" id="home">
+  <div class="hero-bg">
+    <img src="https://i.ibb.co/k2wvvktj/Chat-GPT-Image-Jun-20-2026-09-28-09-PM.png" alt="Aerial architectural view of premium Hosur real estate" />
+  </div>
+  <div class="hero-scrim"></div>
+  <canvas id="hero-canvas"></canvas>
+
+  <div class="container">
+    <div class="hero-inner">
+      <span class="hero-badge anim-hero"><span class="dot"></span> Est. 2009 · Hosur · Krishnagiri</span>
+      <h1 class="anim-hero">Hosur's leading <span class="em">real&nbsp;estate</span> service firm.</h1>
+      <p class="sub anim-hero">No.1 property consultants for investment — guiding investors with vast experience in the Hosur real estate market since 2009.</p>
+      <div class="hero-actions anim-hero">
+        <a href="#services" class="btn btn-gold"><i class="fa-solid fa-map-location-dot"></i> Explore Properties</a>
+        <a href="#heritage" class="btn btn-ghost"><i class="fa-solid fa-seedling"></i> Our Heritage</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="scroll-cue anim-hero">
+    <span class="mouse"></span>
+    Scroll
+  </div>
+</header>
+
+<!-- ===================== STATS RIBBON ===================== -->
+<div class="container">
+  <div class="stats reveal">
+    <div class="stats-inner">
+      <div class="stat"><div class="num" data-count="2009" data-suffix="" data-plain="1">Since 2009</div><div class="lbl">Trusted Service</div></div>
+      <div class="stat"><div class="num" data-count="300" data-suffix="+">0</div><div class="lbl">Villages Guided</div></div>
+      <div class="stat"><div class="num" data-count="3" data-suffix="">0</div><div class="lbl">Generations of Trust</div></div>
+      <div class="stat"><div class="num" data-count="5" data-suffix="">0</div><div class="lbl">Property Categories</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- ===================== HERITAGE ===================== -->
+<section class="heritage section-pad" id="heritage">
+  <div class="container">
+    <div class="center-head">
+      <span class="eyebrow center reveal">Our Heritage &amp; Legacy</span>
+      <h2 class="section-title reveal">Three generations rooted<br>in <span class="h-serif-em">Hosur soil</span></h2>
+      <p class="lead reveal">A legacy of trust built across Hosur and Krishnagiri — passed down through three generations who shaped this land before they ever sold a single acre of it.</p>
+    </div>
+
+    <div class="timeline" id="timeline">
+      <div class="spine"><div class="spine-fill" id="spineFill"></div></div>
+
+      <!-- Generation 1 -->
+      <article class="gen reveal">
+        <div class="gen-card">
+          <div class="gen-figure">
+            <img src="https://i.ibb.co/67GrmTsP/93243ae6-18bf-4ab8-b283-a864f9f5af51.png" alt="Mr. Munithimmaiah Chetty, the Land of Lord" loading="lazy" />
+            <span class="gen-era"><i class="fa-solid fa-mountain-sun"></i> The Foundation</span>
+          </div>
+          <div class="gen-body">
+            <h3>Mr. Munithimmaiah Chetty</h3>
+            <div class="role">First Generation — Founder of Trust</div>
+            <p>Respectfully known as the <strong>"Land of Lord"</strong>, he laid the very foundation of trust in the Hosur soil. His word on a piece of land was worth more than any document — and that reputation became the bedrock everything since has been built upon.</p>
+            <span class="pill"><i class="fa-solid fa-handshake-angle"></i> Foundation of Trust</span>
+          </div>
+        </div>
+        <div class="gen-node">I</div>
+      </article>
+
+      <!-- Generation 2 -->
+      <article class="gen reveal">
+        <div class="gen-card">
+          <div class="gen-figure">
+            <img src="https://i.ibb.co/43JHW72/dae6276d-a5bd-474c-958b-4cf11dff4a41.png" alt="Mr. M. Aswath of Susheela Electricals" loading="lazy" />
+            <span class="gen-era"><i class="fa-solid fa-bolt"></i> The 1970s · Bringing Light</span>
+          </div>
+          <div class="gen-body">
+            <h3>Mr. M. Aswath</h3>
+            <div class="role">Second Generation — Susheela Electricals</div>
+            <p>He literally brought light to the region in the 1970s — delivering electricity and oil-engine water-pumping facilities to over <strong>300 villages</strong>. Where there was darkness and dry fields, he powered homes and irrigated land, earning the trust of an entire countryside.</p>
+            <span class="pill"><i class="fa-solid fa-lightbulb"></i> Powered 300+ Villages</span>
+          </div>
+        </div>
+        <div class="gen-node">II</div>
+      </article>
+
+      <!-- Generation 3 -->
+      <article class="gen reveal">
+        <div class="gen-card">
+          <div class="gen-figure">
+            <img src="https://i.ibb.co/607VJqxc/0592e52d-19a5-4d23-b456-08252e9e299a.png" alt="Mr. A. Narendra Babu, Founder of Hosur All Property" loading="lazy" />
+            <span class="gen-era"><i class="fa-solid fa-chart-line"></i> Today · Carrying It Forward</span>
+          </div>
+          <div class="gen-body">
+            <h3>Mr. A. Narendra Babu</h3>
+            <div class="role">Third Generation — Founder, Hosur All Property</div>
+            <p>He carries this unshakeable trust forward, guiding investors across <strong>300+ villages</strong> to maximise their real estate profits. The same name that once meant honesty on the land now means clarity, returns and confidence in every investment.</p>
+            <span class="pill"><i class="fa-solid fa-arrow-trend-up"></i> Maximising Investor Profits</span>
+          </div>
+        </div>
+        <div class="gen-node">III</div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== LEADERSHIP ===================== -->
+<section class="leadership section-pad" id="leadership">
+  <div class="container">
+    <div class="center-head">
+      <span class="eyebrow center on-dark reveal">Leadership</span>
+      <h2 class="section-title on-dark reveal">The people behind <span class="h-serif-em on-dark">the promise</span></h2>
+      <p class="lead on-dark reveal">A founding partnership that blends business acumen with legal precision — so every deal you make is sound, transparent and built to last.</p>
+    </div>
+
+    <div class="leaders">
+      <article class="leader reveal d1">
+        <div class="leader-photo">
+          <img src="https://i.ibb.co/607VJqxc/0592e52d-19a5-4d23-b456-08252e9e299a.png" alt="Mr. A. Narendra Babu" loading="lazy" />
+        </div>
+        <div class="leader-body">
+          <span class="tag">Founder</span>
+          <h3>Mr. A. Narendra Babu</h3>
+          <div class="creds">BBA, MBA</div>
+          <p>The third-generation custodian of the family's name in Hosur. He leads with deep market knowledge and a personal commitment that every investor is guided toward the right land at the right value.</p>
+          <div class="leader-social">
+            <a href="#contact" aria-label="Call Narendra Babu"><i class="fa-solid fa-phone"></i></a>
+            <a href="#contact" aria-label="Email"><i class="fa-solid fa-envelope"></i></a>
+            <a href="#contact" aria-label="WhatsApp"><i class="fa-brands fa-whatsapp"></i></a>
+          </div>
+        </div>
+      </article>
+
+      <article class="leader reveal d2">
+        <div class="leader-photo">
+          <div class="leader-mono">NC</div>
+        </div>
+        <div class="leader-body">
+          <span class="tag">Co-Founder</span>
+          <h3>Mrs. N. Chandrakala</h3>
+          <div class="creds">BBA, LLB</div>
+          <p>Bringing legal rigour to the firm, she ensures every title, document and transaction is watertight. With her, clients gain not just a property — but complete peace of mind on its legality.</p>
+          <div class="leader-social">
+            <a href="#contact" aria-label="Call Chandrakala"><i class="fa-solid fa-phone"></i></a>
+            <a href="#contact" aria-label="Email"><i class="fa-solid fa-envelope"></i></a>
+            <a href="#contact" aria-label="WhatsApp"><i class="fa-brands fa-whatsapp"></i></a>
+          </div>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== PROPERTIES (SERVICES) ===================== -->
+<section class="properties section-pad" id="services">
+  <div class="container">
+    <div class="center-head">
+      <span class="eyebrow center reveal">What We Offer</span>
+      <h2 class="section-title reveal">Our premium <span class="h-serif-em">property portfolio</span></h2>
+      <p class="lead reveal">From weekend farmhouses to 500-acre industrial estates — five categories covering every kind of investment opportunity across Hosur &amp; Krishnagiri. Hover a card to explore.</p>
+    </div>
+
+    <div class="prop-grid">
+
+      <!-- Card 1 -->
+      <div class="card-wrap reveal d1">
+        <article class="card tilt">
+          <div class="card-shine"></div>
+          <div class="card-inner">
+            <div class="card-icon"><i class="fa-solid fa-tree"></i></div>
+            <h3>Farm Lands &amp; Farm House</h3>
+            <div class="sizes"><i class="fa-solid fa-ruler-combined"></i><span><b>7,000 sqft → 5 acres</b> &amp; above · Weekend Homes</span></div>
+            <div class="chips">
+              <span class="chip">Individual</span><span class="chip">Gated Community</span><span class="chip">Forest Side</span>
+              <span class="chip">Lake Side</span><span class="chip">River Side</span><span class="chip">Hill Side</span><span class="chip">Town Near</span>
+            </div>
+            <div class="card-note"><i class="fa-solid fa-leaf"></i>Trees, fresh air, pure water, organic soil &amp; healthy ground water.</div>
+            <div class="price-row">
+              <div class="price"><span class="price-lbl">Price Range</span><span class="price-val">₹20–60 Lakhs+ / acre</span></div>
+              <a href="#contact" class="enquire" aria-label="Enquire"><i class="fa-solid fa-arrow-right"></i></a>
+            </div>
+          </div>
+        </article>
+      </div>
+
+      <!-- Card 2 -->
+      <div class="card-wrap reveal d2">
+        <article class="card tilt">
+          <div class="card-shine"></div>
+          <div class="card-inner">
+            <div class="card-icon"><i class="fa-solid fa-industry"></i></div>
+            <h3>Industrial Lands &amp; Sheds</h3>
+            <div class="sizes"><i class="fa-solid fa-ruler-combined"></i><span><b>3,000 sqft → 100 acres</b> &amp; above</span></div>
+            <div class="chips">
+              <span class="chip">SIPCOT-1</span><span class="chip">SIPCOT-2</span><span class="chip">SIDCO</span>
+              <span class="chip">Electronic Estate</span><span class="chip">Warehouse</span><span class="chip">Granite / Quarry</span>
+              <span class="chip">Bricks</span><span class="chip">Pharma</span><span class="chip">Garments</span><span class="chip">Automobiles</span>
+            </div>
+            <div class="price-row">
+              <div class="price"><span class="price-lbl">Price Range</span><span class="price-val">₹1 Cr – 500 Cr+</span></div>
+              <a href="#contact" class="enquire" aria-label="Enquire"><i class="fa-solid fa-arrow-right"></i></a>
+            </div>
+          </div>
+        </article>
+      </div>
+
+      <!-- Card 3 -->
+      <div class="card-wrap reveal d3">
+        <article class="card tilt">
+          <div class="card-shine"></div>
+          <div class="card-inner">
+            <div class="card-icon"><i class="fa-solid fa-house-chimney-window"></i></div>
+            <h3>Residential Buildings</h3>
+            <div class="sizes"><i class="fa-solid fa-couch"></i><span>Configurations from <b>1BHK to 5BHK</b></span></div>
+            <div class="chips">
+              <span class="chip">Individual House</span><span class="chip">Gated Community</span><span class="chip">Row Houses</span>
+              <span class="chip">Apartment Flats</span><span class="chip">Duplex</span><span class="chip">Luxury Bungalow + Pool</span>
+            </div>
+            <div class="price-row">
+              <div class="price"><span class="price-lbl">Price Range</span><span class="price-val">₹35 Lakhs – 3 Cr+</span></div>
+              <a href="#contact" class="enquire" aria-label="Enquire"><i class="fa-solid fa-arrow-right"></i></a>
+            </div>
+          </div>
+        </article>
+      </div>
+
+      <!-- Card 4 -->
+      <div class="card-wrap reveal d1">
+        <article class="card tilt">
+          <div class="card-shine"></div>
+          <div class="card-inner">
+            <div class="card-icon"><i class="fa-solid fa-building"></i></div>
+            <h3>Commercial Lands &amp; Building</h3>
+            <div class="sizes"><i class="fa-solid fa-store"></i><span>High-yield commercial investments</span></div>
+            <div class="chips">
+              <span class="chip">Shopping Mall</span><span class="chip">PG</span><span class="chip">Rental Income</span>
+              <span class="chip">Hospital</span><span class="chip">Showroom</span><span class="chip">NH Lands</span>
+              <span class="chip">Ring Road</span><span class="chip">Star Hotels</span><span class="chip">Schools</span><span class="chip">Colleges</span>
+            </div>
+            <div class="price-row">
+              <div class="price"><span class="price-lbl">Price Range</span><span class="price-val">₹50 Lakhs – 500 Cr+</span></div>
+              <a href="#contact" class="enquire" aria-label="Enquire"><i class="fa-solid fa-arrow-right"></i></a>
+            </div>
+          </div>
+        </article>
+      </div>
+
+      <!-- Card 5 -->
+      <div class="card-wrap reveal d2">
+        <article class="card tilt">
+          <div class="card-shine"></div>
+          <div class="card-inner">
+            <div class="card-icon"><i class="fa-solid fa-wheat-awn"></i></div>
+            <h3>Agriculture Lands</h3>
+            <div class="sizes"><i class="fa-solid fa-ruler-combined"></i><span><b>21 cents → 100 acres</b> &amp; above</span></div>
+            <div class="chips">
+              <span class="chip">Mango Estates</span><span class="chip">Coconut Estates</span><span class="chip">Cultivation Lands</span>
+              <span class="chip">Tea / Coffee Estates</span><span class="chip">Green House</span><span class="chip">Poultry Farm</span>
+            </div>
+            <div class="price-row">
+              <div class="price"><span class="price-lbl">Price Range</span><span class="price-val">₹20–60 Lakhs+ / acre</span></div>
+              <a href="#contact" class="enquire" aria-label="Enquire"><i class="fa-solid fa-arrow-right"></i></a>
+            </div>
+          </div>
+        </article>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ===================== WHO WE SERVE ===================== -->
+<section class="serve" id="serve">
+  <div class="container">
+    <div class="center-head">
+      <span class="eyebrow center on-dark reveal">Who We Serve</span>
+      <h2 class="section-title on-dark reveal">Trusted across <span class="h-serif-em on-dark">every community</span></h2>
+    </div>
+  </div>
+
+  <div class="marquee" aria-label="The clients we serve">
+    <div class="mq-row left">
+      <div class="mq-track">
+        <span class="badge"><i class="fa-solid fa-earth-asia"></i> NRI Peoples</span>
+        <span class="badge"><i class="fa-solid fa-sack-dollar"></i> Property Investors</span>
+        <span class="badge"><i class="fa-solid fa-compass-drafting"></i> Land Developers</span>
+        <span class="badge"><i class="fa-solid fa-trowel-bricks"></i> All Builders</span>
+        <span class="badge"><i class="fa-solid fa-briefcase"></i> Business Owners</span>
+        <span class="badge"><i class="fa-solid fa-users-gear"></i> Company HR &amp; Employees</span>
+        <span class="badge"><i class="fa-solid fa-landmark-dome"></i> Politicians</span>
+        <span class="badge"><i class="fa-solid fa-user-tie"></i> Government Higher Officials</span>
+      </div>
+      <div class="mq-track" aria-hidden="true">
+        <span class="badge"><i class="fa-solid fa-earth-asia"></i> NRI Peoples</span>
+        <span class="badge"><i class="fa-solid fa-sack-dollar"></i> Property Investors</span>
+        <span class="badge"><i class="fa-solid fa-compass-drafting"></i> Land Developers</span>
+        <span class="badge"><i class="fa-solid fa-trowel-bricks"></i> All Builders</span>
+        <span class="badge"><i class="fa-solid fa-briefcase"></i> Business Owners</span>
+        <span class="badge"><i class="fa-solid fa-users-gear"></i> Company HR &amp; Employees</span>
+        <span class="badge"><i class="fa-solid fa-landmark-dome"></i> Politicians</span>
+        <span class="badge"><i class="fa-solid fa-user-tie"></i> Government Higher Officials</span>
+      </div>
+    </div>
+
+    <div class="mq-row right">
+      <div class="mq-track">
+        <span class="badge"><i class="fa-solid fa-handshake"></i> Long-term Partners</span>
+        <span class="badge"><i class="fa-solid fa-tractor"></i> Farmers &amp; Estate Owners</span>
+        <span class="badge"><i class="fa-solid fa-city"></i> Corporate Buyers</span>
+        <span class="badge"><i class="fa-solid fa-hand-holding-dollar"></i> First-time Investors</span>
+        <span class="badge"><i class="fa-solid fa-warehouse"></i> Industrial Clients</span>
+        <span class="badge"><i class="fa-solid fa-house-flag"></i> Home Seekers</span>
+      </div>
+      <div class="mq-track" aria-hidden="true">
+        <span class="badge"><i class="fa-solid fa-handshake"></i> Long-term Partners</span>
+        <span class="badge"><i class="fa-solid fa-tractor"></i> Farmers &amp; Estate Owners</span>
+        <span class="badge"><i class="fa-solid fa-city"></i> Corporate Buyers</span>
+        <span class="badge"><i class="fa-solid fa-hand-holding-dollar"></i> First-time Investors</span>
+        <span class="badge"><i class="fa-solid fa-warehouse"></i> Industrial Clients</span>
+        <span class="badge"><i class="fa-solid fa-house-flag"></i> Home Seekers</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== CONTACT ===================== -->
+<section class="contact section-pad" id="contact">
+  <div class="container">
+    <div class="center-head">
+      <span class="eyebrow center on-dark reveal">Get In Touch</span>
+      <h2 class="section-title on-dark reveal">Let's find <span class="h-serif-em on-dark">your place</span></h2>
+      <p class="lead on-dark reveal">Share a few details and our team will call you back. Whether it's a weekend farm or a 100-acre industrial estate, we'll guide you to the right investment.</p>
+    </div>
+
+    <div class="contact-grid">
+      <!-- FORM -->
+      <div class="glass-card contact-form reveal d1">
+        <h3>Request a call back</h3>
+        <p class="hint">We typically respond the same day.</p>
+        <form id="callbackForm" novalidate>
+          <div class="two-col">
+            <div class="field">
+              <label for="name">Full Name</label>
+              <input type="text" id="name" name="name" placeholder="Your name" required />
+            </div>
+            <div class="field">
+              <label for="phone">Mobile Number</label>
+              <input type="tel" id="phone" name="phone" placeholder="+91 ..." required />
+            </div>
+          </div>
+          <div class="field">
+            <label for="email">Email Address</label>
+            <input type="email" id="email" name="email" placeholder="you@example.com" />
+          </div>
+          <div class="field">
+            <label for="interest">I'm interested in</label>
+            <select id="interest" name="interest">
+              <option value="">Select a property category</option>
+              <option>Farm Lands &amp; Farm House</option>
+              <option>Industrial Lands &amp; Sheds</option>
+              <option>Residential Buildings</option>
+              <option>Commercial Lands &amp; Building</option>
+              <option>Agriculture Lands</option>
+              <option>Not sure yet — please advise</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="message">Message</label>
+            <textarea id="message" name="message" placeholder="Tell us your budget, location preference or anything specific…"></textarea>
+          </div>
+          <button type="submit" class="btn btn-gold form-submit"><i class="fa-solid fa-paper-plane"></i> Request Call Back</button>
+          <div class="form-success" id="formSuccess"><i class="fa-solid fa-circle-check"></i> Thank you! Our team will call you back shortly.</div>
+        </form>
+      </div>
+
+      <!-- INFO -->
+      <div class="contact-info reveal d2">
+        <div class="info-head">
+          <h3>Visit or reach us</h3>
+          <p>Two offices serving Hosur &amp; the surrounding region.</p>
+        </div>
+
+        <div class="info-item">
+          <div class="ic"><i class="fa-solid fa-location-dot"></i></div>
+          <div class="it"><b>Head Office</b>Plot No.5, Springdale, Phase-3, Near Hosur Public School, Rayakottai Main Road, Hosur – 635 109, Tamil Nadu, India.</div>
+        </div>
+
+        <div class="info-item">
+          <div class="ic"><i class="fa-solid fa-building"></i></div>
+          <div class="it"><b>Branch Office</b>Sf.No.665/1, Thayamma Towers, Perandapalli, Main National Highway Road, Hosur – 635 109, Tamil Nadu, India.</div>
+        </div>
+
+        <div class="info-item">
+          <div class="ic"><i class="fa-solid fa-phone-volume"></i></div>
+          <div class="it"><b>Mobile</b>
+            <a href="tel:+919500391129">+91 95003 91129</a> &nbsp;·&nbsp;
+            <a href="tel:+919362008900">+91 93620 08900</a>
+          </div>
+        </div>
+
+        <div class="info-item">
+          <div class="ic"><i class="fa-solid fa-envelope"></i></div>
+          <div class="it"><b>Email &amp; Web</b>
+            <a href="mailto:hosurallproperty.com2009@gmail.com">hosurallproperty.com2009@gmail.com</a><br>
+            <a href="https://www.hosurallproperty.com" target="_blank" rel="noopener">www.hosurallproperty.com</a>
+          </div>
+        </div>
+
+        <div class="map-embed">
+          <iframe
+            title="Hosur All Property location"
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade"
+            src="https://maps.google.com/maps?q=Rayakottai%20Main%20Road%2C%20Hosur%2C%20Tamil%20Nadu%20635109&t=&z=13&ie=UTF8&iwloc=&output=embed">
+          </iframe>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== FOOTER ===================== -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer-top">
+      <div class="footer-about">
+        <a href="#home" class="brand">
+          <span class="brand-mark"><i class="fa-solid fa-house-chimney"></i></span>
+          <span class="brand-text"><b>Hosur All Property<span>.com</span></b><small>Find Your Place</small></span>
+        </a>
+        <p>Hosur's No.1 property consultants since 2009 — backed by three generations of trust across 300+ villages in Hosur and Krishnagiri.</p>
+        <div class="footer-social">
+          <a href="#" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+          <a href="#" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+          <a href="https://wa.me/919500391129" aria-label="WhatsApp"><i class="fa-brands fa-whatsapp"></i></a>
+          <a href="#" aria-label="YouTube"><i class="fa-brands fa-youtube"></i></a>
+        </div>
+      </div>
+
+      <div class="footer-col">
+        <h4>Explore</h4>
+        <a href="#home">Home</a>
+        <a href="#heritage">Our Heritage</a>
+        <a href="#leadership">Leadership</a>
+        <a href="#services">Properties</a>
+        <a href="#contact">Contact</a>
+      </div>
+
+      <div class="footer-col">
+        <h4>Reach Us</h4>
+        <div class="line"><i class="fa-solid fa-location-dot"></i><span>Rayakottai Main Road, Hosur – 635 109, TN</span></div>
+        <div class="line"><i class="fa-solid fa-phone"></i><span>+91 95003 91129 · +91 93620 08900</span></div>
+        <div class="line"><i class="fa-solid fa-envelope"></i><span>hosurallproperty.com2009@gmail.com</span></div>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <span>© <span id="year"></span> Hosur All Property.com — All rights reserved.</span>
+      <span>Three generations of trust · <a href="#home">Find Your Place</a></span>
+    </div>
+  </div>
+</footer>
+
+<button class="to-top" id="toTop" aria-label="Back to top"><i class="fa-solid fa-arrow-up"></i></button>
+
+<!-- ===================== LIBRARIES ===================== -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/scrollreveal/4.0.9/scrollreveal.min.js"></script>
+
+<script>
+/* ============================================================
+   HOSUR ALL PROPERTY — interactions (vanilla JS)
+   ============================================================ */
+(function(){
+  "use strict";
+  var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* ---------- Preloader ---------- */
+  function hidePreloader(){
+    var pl = document.getElementById('preload');
+    if(pl) pl.classList.add('done');
+  }
+  window.addEventListener('load', function(){ setTimeout(hidePreloader, 450); });
+  // safety fallback
+  setTimeout(hidePreloader, 3500);
+
+  /* ---------- Year ---------- */
+  var yearEl = document.getElementById('year');
+  if(yearEl) yearEl.textContent = new Date().getFullYear();
+
+  /* ---------- Navbar scrolled state + back-to-top ---------- */
+  var nav = document.getElementById('nav');
+  var toTop = document.getElementById('toTop');
+  function onScroll(){
+    var y = window.scrollY || window.pageYOffset;
+    if(nav) nav.classList.toggle('scrolled', y > 40);
+    if(toTop) toTop.classList.toggle('show', y > 700);
+  }
+  window.addEventListener('scroll', onScroll, {passive:true});
+  onScroll();
+  if(toTop) toTop.addEventListener('click', function(){ window.scrollTo({top:0, behavior: reduceMotion ? 'auto' : 'smooth'}); });
+
+  /* ---------- Mobile menu ---------- */
+  var hamburger = document.getElementById('hamburger');
+  var mobileMenu = document.getElementById('mobileMenu');
+  var mobileClose = document.getElementById('mobileClose');
+  function openMenu(){ if(mobileMenu){ mobileMenu.classList.add('open'); document.body.style.overflow='hidden'; } }
+  function closeMenu(){ if(mobileMenu){ mobileMenu.classList.remove('open'); document.body.style.overflow=''; } }
+  if(hamburger) hamburger.addEventListener('click', openMenu);
+  if(mobileClose) mobileClose.addEventListener('click', closeMenu);
+  if(mobileMenu) mobileMenu.querySelectorAll('a').forEach(function(a){ a.addEventListener('click', closeMenu); });
+
+  /* ---------- Active nav link (IntersectionObserver) ---------- */
+  var navLinkEls = document.querySelectorAll('#navLinks a');
+  var sections = ['home','heritage','leadership','services','contact']
+                  .map(function(id){ return document.getElementById(id); })
+                  .filter(Boolean);
+  if('IntersectionObserver' in window && navLinkEls.length){
+    var navObs = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if(en.isIntersecting){
+          var id = en.target.id;
+          navLinkEls.forEach(function(l){
+            l.classList.toggle('active', l.getAttribute('href') === '#'+id);
+          });
+        }
+      });
+    }, {rootMargin:'-45% 0px -50% 0px', threshold:0});
+    sections.forEach(function(s){ navObs.observe(s); });
+  }
+
+  /* ---------- Reveal on scroll (IntersectionObserver fallback always present) ---------- */
+  var revealEls = document.querySelectorAll('.reveal');
+  if('IntersectionObserver' in window){
+    var revObs = new IntersectionObserver(function(entries, obs){
+      entries.forEach(function(en){
+        if(en.isIntersecting){ en.target.classList.add('in'); obs.unobserve(en.target); }
+      });
+    }, {threshold:0.12, rootMargin:'0px 0px -8% 0px'});
+    revealEls.forEach(function(el){ revObs.observe(el); });
+  } else {
+    revealEls.forEach(function(el){ el.classList.add('in'); });
+  }
+
+  /* ---------- GSAP hero entrance ---------- */
+  if(window.gsap && !reduceMotion){
+    gsap.set('.anim-hero', {opacity:0, y:34});
+    gsap.to('.anim-hero', {opacity:1, y:0, duration:1, ease:'power3.out', stagger:0.13, delay:0.75});
+  }
+
+  /* ---------- Counters ---------- */
+  function animateCount(el){
+    var plain = el.getAttribute('data-plain');
+    if(plain === '1'){ return; } // "Since 2009" stays as text
+    var target = parseInt(el.getAttribute('data-count'),10) || 0;
+    var suffix = el.getAttribute('data-suffix') || '';
+    if(reduceMotion){ el.textContent = target + suffix; return; }
+    var start = null, dur = 1500;
+    function step(ts){
+      if(!start) start = ts;
+      var p = Math.min((ts-start)/dur, 1);
+      var eased = 1 - Math.pow(1-p, 3);
+      el.textContent = Math.round(eased*target) + suffix;
+      if(p < 1) requestAnimationFrame(step);
+    }
+    requestAnimationFrame(step);
+  }
+  var counters = document.querySelectorAll('.num[data-count]');
+  if('IntersectionObserver' in window && counters.length){
+    var cObs = new IntersectionObserver(function(entries, obs){
+      entries.forEach(function(en){
+        if(en.isIntersecting){ animateCount(en.target); obs.unobserve(en.target); }
+      });
+    }, {threshold:0.6});
+    counters.forEach(function(c){ cObs.observe(c); });
+  }
+
+  /* ---------- Heritage spine fill on scroll ---------- */
+  var timeline = document.getElementById('timeline');
+  var spineFill = document.getElementById('spineFill');
+  function updateSpine(){
+    if(!timeline || !spineFill) return;
+    var rect = timeline.getBoundingClientRect();
+    var vh = window.innerHeight;
+    var total = rect.height;
+    var progress = (vh*0.5 - rect.top) / total;
+    progress = Math.max(0, Math.min(1, progress));
+    spineFill.style.height = (progress*100) + '%';
+  }
+  window.addEventListener('scroll', updateSpine, {passive:true});
+  window.addEventListener('resize', updateSpine);
+  updateSpine();
+
+  /* ---------- 3D tilt on property cards (desktop / fine pointer) ---------- */
+  var finePointer = window.matchMedia('(hover:hover) and (pointer:fine)').matches;
+  if(finePointer && !reduceMotion){
+    document.querySelectorAll('.tilt').forEach(function(card){
+      var rect;
+      function setRect(){ rect = card.getBoundingClientRect(); }
+      card.addEventListener('mouseenter', setRect);
+      card.addEventListener('mousemove', function(e){
+        if(!rect) setRect();
+        var px = (e.clientX - rect.left) / rect.width;
+        var py = (e.clientY - rect.top) / rect.height;
+        var rx = (py - 0.5) * -9;   // rotateX
+        var ry = (px - 0.5) * 11;   // rotateY
+        card.style.transform = 'rotateX('+rx+'deg) rotateY('+ry+'deg) translateY(-6px)';
+        card.style.setProperty('--mx', (px*100)+'%');
+        card.style.setProperty('--my', (py*100)+'%');
+      });
+      card.addEventListener('mouseleave', function(){
+        card.style.transform = '';
+        rect = null;
+      });
+    });
+  }
+
+  /* ---------- Hero particle field (3D-projected canvas) ---------- */
+  (function heroParticles(){
+    var canvas = document.getElementById('hero-canvas');
+    if(!canvas) return;
+    var ctx = canvas.getContext('2d');
+    var DPR = Math.min(window.devicePixelRatio || 1, 2);
+    var W=0, H=0, focal=420;
+    var particles = [];
+    var mouse = {x:0, y:0, tx:0, ty:0};
+    var count;
+
+    function resize(){
+      W = canvas.clientWidth = canvas.offsetWidth;
+      H = canvas.clientHeight = canvas.offsetHeight;
+      canvas.width = W*DPR; canvas.height = H*DPR;
+      ctx.setTransform(DPR,0,0,DPR,0,0);
+      count = Math.max(40, Math.min(120, Math.floor(W*H/14000)));
+      buildParticles();
+    }
+    function rand(a,b){ return a + Math.random()*(b-a); }
+    function buildParticles(){
+      particles = [];
+      for(var i=0;i<count;i++){
+        particles.push({
+          x: rand(-W, W),
+          y: rand(-H, H),
+          z: rand(60, 900),
+          r: rand(0.6, 2.1),
+          gold: Math.random() < 0.4
+        });
+      }
+    }
+
+    var running = true;
+    function draw(){
+      if(!running) return;
+      ctx.clearRect(0,0,W,H);
+      mouse.x += (mouse.tx - mouse.x)*0.05;
+      mouse.y += (mouse.ty - mouse.y)*0.05;
+
+      var cx = W/2, cy = H/2;
+      var pts = [];
+      for(var i=0;i<particles.length;i++){
+        var p = particles[i];
+        p.z -= 1.1;                       // drift toward viewer
+        if(p.z < 60){ p.z = 900; p.x = rand(-W,W); p.y = rand(-H,H); }
+        var scale = focal / p.z;
+        var sx = cx + (p.x + mouse.x*0.6) * scale;
+        var sy = cy + (p.y + mouse.y*0.6) * scale;
+        if(sx < -40 || sx > W+40 || sy < -40 || sy > H+40) continue;
+        var size = p.r * scale * 1.4;
+        var alpha = Math.min(1, (900 - p.z)/900) * 0.7;
+        pts.push({sx:sx, sy:sy, size:size, alpha:alpha, gold:p.gold});
+      }
+
+      // connecting lines (subtle network)
+      for(var a=0;a<pts.length;a++){
+        for(var b=a+1;b<pts.length;b++){
+          var dx = pts[a].sx - pts[b].sx, dy = pts[a].sy - pts[b].sy;
+          var d2 = dx*dx + dy*dy;
+          if(d2 < 9000){
+            var la = (1 - d2/9000) * 0.16 * Math.min(pts[a].alpha, pts[b].alpha);
+            ctx.strokeStyle = 'rgba(227,193,86,'+la+')';
+            ctx.lineWidth = 0.6;
+            ctx.beginPath();
+            ctx.moveTo(pts[a].sx, pts[a].sy);
+            ctx.lineTo(pts[b].sx, pts[b].sy);
+            ctx.stroke();
+          }
+        }
+      }
+      // dots
+      for(var k=0;k<pts.length;k++){
+        var pt = pts[k];
+        ctx.beginPath();
+        ctx.arc(pt.sx, pt.sy, Math.max(0.4,pt.size), 0, Math.PI*2);
+        ctx.fillStyle = pt.gold
+          ? 'rgba(231,196,82,'+pt.alpha+')'
+          : 'rgba(120,210,170,'+ (pt.alpha*0.85) +')';
+        ctx.fill();
+      }
+      requestAnimationFrame(draw);
+    }
+
+    window.addEventListener('mousemove', function(e){
+      mouse.tx = (e.clientX - window.innerWidth/2) * 0.15;
+      mouse.ty = (e.clientY - window.innerHeight/2) * 0.15;
+    });
+    window.addEventListener('resize', resize);
+
+    resize();
+    if(reduceMotion){
+      // draw a single static frame
+      running = true; draw(); running = false;
+      // render one frame statically
+      (function staticFrame(){
+        ctx.clearRect(0,0,W,H);
+        var cx=W/2, cy=H/2;
+        for(var i=0;i<particles.length;i++){
+          var p=particles[i], scale=focal/p.z;
+          var sx=cx+p.x*scale, sy=cy+p.y*scale;
+          var alpha=Math.min(1,(900-p.z)/900)*0.6;
+          ctx.beginPath(); ctx.arc(sx,sy,Math.max(0.6,p.r*scale),0,Math.PI*2);
+          ctx.fillStyle = p.gold ? 'rgba(231,196,82,'+alpha+')' : 'rgba(120,210,170,'+(alpha*0.8)+')';
+          ctx.fill();
+        }
+      })();
+    } else {
+      requestAnimationFrame(draw);
+    }
+
+    // pause when hero off-screen to save battery
+    if('IntersectionObserver' in window && !reduceMotion){
+      var heroEl = document.getElementById('home');
+      var io = new IntersectionObserver(function(ents){
+        ents.forEach(function(en){
+          if(en.isIntersecting){ if(!running){ running=true; requestAnimationFrame(draw);} }
+          else { running=false; }
+        });
+      }, {threshold:0});
+      if(heroEl) io.observe(heroEl);
+    }
+  })();
+
+  /* ---------- ScrollReveal (light touch on serve badges + leadership) ---------- */
+  if(window.ScrollReveal && !reduceMotion){
+    try{
+      var sr = ScrollReveal({ distance:'24px', duration:800, easing:'cubic-bezier(.2,.8,.2,1)', reset:false, opacity:0 });
+      // Only target elements that DON'T already use the .reveal IO system,
+      // to avoid double-handling. Badges fade in subtly.
+      sr.reveal('.serve .badge', { interval:30, origin:'bottom', viewFactor:0.05 });
+    }catch(e){ /* no-op */ }
+  }
+
+  /* ---------- Contact form ---------- */
+  var form = document.getElementById('callbackForm');
+  var success = document.getElementById('formSuccess');
+  if(form){
+    form.addEventListener('submit', function(e){
+      e.preventDefault();
+      var name = document.getElementById('name');
+      var phone = document.getElementById('phone');
+      var ok = true;
+      [name, phone].forEach(function(f){
+        if(!f.value.trim()){ f.style.borderColor = '#e7766f'; ok = false; }
+        else { f.style.borderColor = ''; }
+      });
+      if(!ok) return;
+      if(success) success.classList.add('show');
+      form.reset();
+      setTimeout(function(){ if(success) success.classList.remove('show'); }, 6000);
+    });
+    // clear error border on input
+    form.querySelectorAll('input').forEach(function(f){
+      f.addEventListener('input', function(){ f.style.borderColor=''; });
+    });
+  }
+
+})();
+</script>
+</body>
+</html>
